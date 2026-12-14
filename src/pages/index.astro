@@ -47,7 +47,7 @@ div.path5 {
 
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-<script>
+<script is:inline>
 function expandClick(element) {
   document.getElementById("img1").src = element.src;
   document.getElementById("modal1").style.display = "block";
@@ -76,17 +76,17 @@ function expandClick(element) {
 				</div>
 				<div class="path1">
 				<div style="background-color:#FFFFFF;">
-					<img src="/94dd-PATH-Basemap-2023-12-FINAL_page-0001.jpg">
+					<img src="/94dd-PATH-Basemap-2023-12-FINAL_page-0001.jpg" onclick="expandClick(this)">
 				</div>
 				<div style="background-color:#FFFFFF; width:2px;">
 				</div>
 				<div style="background-color:#FFFFFF;">
-					<img src="/Shane Gates - Map.jpg">
+					<img src="/Shane Gates - Map.jpg" onclick="expandClick(this)">
 				</div>
 				<div style="background-color:#FFFFFF; width:2px;">
 				</div>
 				<div style="background-color:#FFFFFF;">
-					<img src="/Shane Gates - Directory.jpg">
+					<img src="/Shane Gates - Directory.jpg" onclick="expandClick(this)">
 				</div>
 			</div>
 			<br>
