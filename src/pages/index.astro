@@ -43,67 +43,31 @@ div.path5 {
   	grid-template-columns: 35% 65%;
 }
 
-#myImg:hover {opacity: 0.7;}
-
-.modal {
-  display: none; /* Hidden by default */
-  position: fixed; /* Stay in place */
-  z-index: 1; /* Sit on top */
-  padding-top: 100px; /* Location of the box */
-  left: 0;
-  top: 0;
-  width: 100%; /* Full width */
-  height: 100%; /* Full height */
-  overflow: auto; /* Enable scroll if needed */
-  background-color: rgb(0,0,0); /* Fallback color */
-  background-color: rgba(0,0,0,0.9); /* Black w/ opacity */
+.img-zoom-container {
+  position: relative;
+  display: inline-block;
 }
 
-.modal-content {
-  margin: auto;
+.img-zoom-container img {
   display: block;
-  width: 80%;
-  max-width: 700px;
+  cursor: crosshair;
 }
 
-.modal-content, #caption {  
-  -webkit-animation-name: zoom;
-  -webkit-animation-duration: 0.6s;
-  animation-name: zoom;
-  animation-duration: 0.6s;
-}
-
-@-webkit-keyframes zoom {
-  from {-webkit-transform:scale(0)} 
-  to {-webkit-transform:scale(1)}
-}
-
-@keyframes zoom {
-  from {transform:scale(0)} 
-  to {transform:scale(1)}
-}
-
-.close {
+.img-zoom-lens {
   position: absolute;
-  top: 15px;
-  right: 35px;
-  color: #f1f1f1;
-  font-size: 40px;
-  font-weight: bold;
-  transition: 0.3s;
+  border: 1px solid #d4d4d4;
+  width: 40px;
+  height: 40px;
+  display: none;
+  pointer-events: none; /* lets mouse events reach the image */
+  background: rgba(255, 255, 255, 0.3);
 }
 
-.close:hover,
-.close:focus {
-  color: #bbb;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-@media only screen and (max-width: 700px){
-  .modal-content {
-    width: 100%;
-  }
+.img-zoom-result {
+  border: 1px solid #d4d4d4;
+  width: 300px;
+  height: 300px;
+  background-repeat: no-repeat;
 }
 </style>
 
@@ -125,85 +89,122 @@ div.path5 {
 				</div>
 				</div>
 				<div class="path1">
-				<div style="background-color:#FFFFFF;">
-					<img src="/94dd-PATH-Basemap-2023-12-FINAL_page-0001.jpg">
+				<div style="background-color:#FFFFFF;" class="img-zoom-container">
+					<img class="zoomable" src="/94dd-PATH-Basemap-2023-12-FINAL_page-0001.jpg">
 				</div>
 				<div style="background-color:#FFFFFF; width:2px;">
 				</div>
-				<div style="background-color:#FFFFFF;">
-					<img id="myImg" src="/Shane Gates - Map.jpg">
+				<div style="background-color:#FFFFFF;" class="img-zoom-container">
+					<img class="zoomable" src="/Shane Gates - Map.jpg">
 				</div>
 				<div style="background-color:#FFFFFF; width:2px;">
 				</div>
-				<div style="background-color:#FFFFFF;">
-					<img src="/Shane Gates - Directory.jpg">
+				<div style="background-color:#FFFFFF;" class="img-zoom-container">
+					<img class="zoomable" src="/Shane Gates - Directory.jpg">
 				</div>
 			</div>
 			<br>
 			<div class="path2">
-				<div style="background-color:#FFFFFF;">
-					<img src="/Shane Gates - Pr1-2.jpg">
+				<div style="background-color:#FFFFFF;" class="img-zoom-container">
+					<img class="zoomable" src="/Shane Gates - Pr1-2.jpg">
 				</div>
 				<div style="background-color:#FFFFFF; width:2px;">
 				</div>
-				<div style="background-color:#FFFFFF;">
-					<img src="/Shane Gates - R17P10G9.jpg">
+				<div style="background-color:#FFFFFF;" class="img-zoom-container">
+					<img class="zoomable" src="/Shane Gates - R17P10G9.jpg">
 				</div>
 				<div style="background-color:#FFFFFF; width:2px;">
 				</div>
-				<div style="background-color:#FFFFFF;">
-					<img src="/Shane Gates - R6P6.jpg">
+				<div style="background-color:#FFFFFF;" class="img-zoom-container">
+					<img class="zoomable" src="/Shane Gates - R6P6.jpg">
 				</div>
 				<div style="background-color:#FFFFFF; width:2px;">
 				</div>
-				<div style="background-color:#FFFFFF;">
-					<img src="/Shane Gates - R7P7B14.jpg">
+				<div style="background-color:#FFFFFF;" class="img-zoom-container">
+					<img class="zoomable" src="/Shane Gates - R7P7B14.jpg">
 				</div>
-				<div style="background-color:#FFFFFF;">
-					<img src="/Shane Gates - Pi15G14 (2).jpg">
-				</div>
-				<div style="background-color:#FFFFFF; width:2px;">
-				</div>
-				<div style="background-color:#FFFFFF;">
-					<img src="/Shane Gates - Pi15G14.jpg">
+				<div style="background-color:#FFFFFF;" class="img-zoom-container">
+					<img class="zoomable" src="/Shane Gates - Pi15G14 (2).jpg">
 				</div>
 				<div style="background-color:#FFFFFF; width:2px;">
 				</div>
-				<div style="background-color:#FFFFFF;">
-					<img src="/Shane Gates - Pr1C9.jpg">
+				<div style="background-color:#FFFFFF;" class="img-zoom-container">
+					<img class="zoomable" src="/Shane Gates - Pi15G14.jpg">
 				</div>
 				<div style="background-color:#FFFFFF; width:2px;">
+				</div>
+				<div style="background-color:#FFFFFF;" class="img-zoom-container">
+					<img class="zoomable" src="/Shane Gates - Pr1C9.jpg">
+				</div>
+				<div style="background-color:#FFFFFF; width:2px;" class="img-zoom-container">
 				</div>
 				<div style="background-color:#FFFFFF;">
 					<img src="/Shane Gates - Union.jpg">
 				</div>
 			</div>
-<div id="myModal" class="modal">
-  <span class="close">&times;</span>
-  <img class="modal-content" id="img01">
-  <div id="caption"></div>
-</div>
+<div id="myresult" class="img-zoom-result"></div>
 
 <script>
-// Get the modal
-var modal = document.getElementById("myModal");
+function initZoom(imgSelector, resultID) {
+  var result = document.getElementById(resultID);
+  var images = document.querySelectorAll(imgSelector);
 
-// Get the image and insert it inside the modal - use its "alt" text as a caption
-var img = document.getElementById("myImg");
-var modalImg = document.getElementById("img01");
-img.onclick = function(){
-  modal.style.display = "block";
-  modalImg.src = this.src;
-  captionText.innerHTML = this.alt;
+  images.forEach(function (img) {
+    var lens = document.createElement("DIV");
+    lens.className = "img-zoom-lens";
+    img.parentElement.insertBefore(lens, img);
+
+    var cx, cy;
+
+    function setup() {
+      cx = result.offsetWidth / lens.offsetWidth;
+      cy = result.offsetHeight / lens.offsetHeight;
+      result.style.backgroundImage = "url('" + img.src + "')";
+      result.style.backgroundSize = (img.width * cx) + "px " + (img.height * cy) + "px";
+    }
+
+    function moveLens(e) {
+      e.preventDefault();
+      var pos = getCursorPos(e);
+      var x = pos.x - lens.offsetWidth / 2;
+      var y = pos.y - lens.offsetHeight / 2;
+
+      x = Math.max(0, Math.min(x, img.width - lens.offsetWidth));
+      y = Math.max(0, Math.min(y, img.height - lens.offsetHeight));
+
+      lens.style.left = x + "px";
+      lens.style.top = y + "px";
+      result.style.backgroundPosition = "-" + (x * cx) + "px -" + (y * cy) + "px";
+    }
+
+    function getCursorPos(e) {
+      var rect = img.getBoundingClientRect();
+      var clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      var clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function show() {
+      setup();
+      lens.style.display = "block";
+    }
+
+    function hide() {
+      lens.style.display = "none";
+    }
+
+    img.addEventListener("mouseenter", show);
+    img.addEventListener("mouseleave", hide);
+    img.addEventListener("mousemove", moveLens);
+
+    // Touch support
+    img.addEventListener("touchstart", function (e) { show(); moveLens(e); }, { passive: false });
+    img.addEventListener("touchmove", moveLens, { passive: false });
+    img.addEventListener("touchend", hide);
+  });
 }
 
-// Get the <span> element that closes the modal
-var span = document.getElementsByClassName("close")[0];
-
-// When the user clicks on <span> (x), close the modal
-span.onclick = function() { 
-  modal.style.display = "none";
-}
+initZoom(".zoomable", "myresult");
 </script>
 			<br>
 			<div class="path4">
