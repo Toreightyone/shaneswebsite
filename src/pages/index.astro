@@ -64,12 +64,16 @@ div.path5 {
 }
 
 .img-zoom-result {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 200px;
+  height: 200px;
+  background: #fff;
   border: 1px solid #d4d4d4;
-  width: 250px;
-  height: 250px;
   background-repeat: no-repeat;
-  display: flex;
-  margin: auto
+  pointer-events: none;
+  z-index: 10;
 }
 </style>
 
@@ -188,11 +192,13 @@ function initZoom(imgSelector, resultID) {
     }
 
     function show() {
+	  result.style.display = "block";
       lens.style.display = "block";
       setup();
     }
 
     function hide() {
+	  result.style.display = "none";
       lens.style.display = "none";
     }
 
