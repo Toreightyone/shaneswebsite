@@ -166,6 +166,13 @@ function initZoom(imgSelector, resultID) {
       result.style.backgroundSize = (img.width * cx) + "px " + (img.height * cy) + "px";
     }
 
+    function getCursorPos(e) {
+      var rect = img.getBoundingClientRect();
+      var clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      var clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
     function moveLens(e) {
       e.preventDefault();
       var pos = getCursorPos(e);
@@ -180,16 +187,9 @@ function initZoom(imgSelector, resultID) {
       result.style.backgroundPosition = "-" + (x * cx) + "px -" + (y * cy) + "px";
     }
 
-    function getCursorPos(e) {
-      var rect = img.getBoundingClientRect();
-      var clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      var clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return { x: clientX - rect.left, y: clientY - rect.top };
-    }
-
     function show() {
-		lens.style.display = "block";
-		setup();
+      lens.style.display = "block";
+      setup();
     }
 
     function hide() {
@@ -200,7 +200,6 @@ function initZoom(imgSelector, resultID) {
     img.addEventListener("mouseleave", hide);
     img.addEventListener("mousemove", moveLens);
 
-    // Touch support
     img.addEventListener("touchstart", function (e) { show(); moveLens(e); }, { passive: false });
     img.addEventListener("touchmove", moveLens, { passive: false });
     img.addEventListener("touchend", hide);
