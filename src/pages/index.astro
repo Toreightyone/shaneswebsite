@@ -55,7 +55,7 @@ div.path5 {
 
 :global(.img-zoom-lens) {
   position: absolute;
-  border: 2px solid red;   /* more visible while testing */
+  border: 2px solid red;
   width: 40px;
   height: 40px;
   display: none;
@@ -168,6 +168,7 @@ function initZoom(imgSelector, resultID) {
       cy = result.offsetHeight / lens.offsetHeight;
       result.style.backgroundImage = "url('" + img.src + "')";
       result.style.backgroundSize = (img.width * cx) + "px " + (img.height * cy) + "px";
+result.style.display = "none"
     }
 
     function getCursorPos(e) {
