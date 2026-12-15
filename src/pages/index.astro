@@ -154,6 +154,7 @@ div.path5 {
 <script>
 function initZoom(imgSelector, resultID) {
   var result = document.getElementById(resultID);
+result.style.display = "none";
   var images = document.querySelectorAll(imgSelector);
 
   images.forEach(function (img) {
@@ -168,7 +169,6 @@ function initZoom(imgSelector, resultID) {
       cy = result.offsetHeight / lens.offsetHeight;
       result.style.backgroundImage = "url('" + img.src + "')";
       result.style.backgroundSize = (img.width * cx) + "px " + (img.height * cy) + "px";
-result.style.display = "none"
     }
 
     function getCursorPos(e) {
