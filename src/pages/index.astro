@@ -53,13 +53,13 @@ div.path5 {
   cursor: crosshair;
 }
 
-.img-zoom-lens {
+:global(.img-zoom-lens) {
   position: absolute;
-  border: 1px solid #d4d4d4;
+  border: 2px solid red;   /* more visible while testing */
   width: 40px;
   height: 40px;
   display: none;
-  pointer-events: none; /* lets mouse events reach the image */
+  pointer-events: none;
   background: rgba(255, 255, 255, 0.3);
 }
 
