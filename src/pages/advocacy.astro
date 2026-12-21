@@ -1,0 +1,87 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import Layout from '../layouts/BlogPost.astro';
+
+---
+
+<!doctype html>
+<html lang="en">
+
+<style>
+div.path1 {
+        display: grid;
+          grid-template-columns: 32% 2% 32.5% 1% 32.5%;
+}
+
+div.path2 {
+        display: grid;
+          grid-template-columns: 23.25% 2.33% 23.25% 2.33% 23.25% 2.33% 23.25%;
+}
+
+div.path3 {
+        display: grid;
+          grid-template-columns: 49% 2% 49%;
+}
+
+div.path4 {
+        display: grid;
+          grid-template-columns: 100%;
+}
+
+div.path5 {
+        display: grid;
+          grid-template-columns: 35% 65%;
+}
+
+.img-zoom-container {
+  position: relative;
+  display: inline-block;
+}
+
+.img-zoom-container img {
+  display: block;
+  cursor: crosshair;
+}
+
+:global(.img-zoom-lens) {
+  position: absolute;
+  border: 2px solid red;
+  width: 40px;
+  height: 40px;
+  display: none;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.img-zoom-result {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 300px;
+  height: 300px;
+  background: #fff;
+  border: 1px solid #d4d4d4;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 10;
+}
+</style>
+
+<head>
+                <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+</head>
+        <body>
+                <Header />
+                <main>
+                         <h2 style="text-align: center;">Modal Equity Advocacy</h2>
+                        <div style="left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;">
+                                <iframe src="https://www.youtube.com/embed/fFhPCXKpd18?rel=0&start=22364&end=22576" style="top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0;" allowfullscreen scrolling="no" allow="accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;" referrerpolicy="strict-origin"></iframe>
+                        </div>
+                        <p style="margin: 4px; text-align: center;">I spoke to the Toronto East York Community Council in favour of the Church Street Pedestrianisation project. An area where residents, tourists, and those attempting to support local businesses have to fight for sidewalk space while the vast minority of road users in private vehicles get the majority of the space.</p>
+                </main>
+                <Footer />
+        </body>
+</html>
