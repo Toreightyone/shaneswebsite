@@ -1,0 +1,237 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import Layout from '../layouts/BlogPost.astro';
+
+---
+
+<!doctype html>
+<html lang="en">
+
+<style>
+div.path1 {
+        display: grid;
+          grid-template-columns: 32% 2% 32.5% 1% 32.5%;
+}
+
+div.path2 {
+        display: grid;
+          grid-template-columns: 23.25% 2.33% 23.25% 2.33% 23.25% 2.33% 23.25%;
+}
+
+div.path3 {
+        display: grid;
+          grid-template-columns: 49% 2% 49%;
+}
+
+div.path4 {
+        display: grid;
+          grid-template-columns: 100%;
+}
+
+div.path5 {
+        display: grid;
+          grid-template-columns: 35% 65%;
+}
+
+.img-zoom-container {
+  position: relative;
+  display: inline-block;
+}
+
+.img-zoom-container img {
+  display: block;
+  cursor: crosshair;
+}
+
+:global(.img-zoom-lens) {
+  position: absolute;
+  border: 2px solid red;
+  width: 40px;
+  height: 40px;
+  display: none;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.img-zoom-result {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 300px;
+  height: 300px;
+  background: #fff;
+  border: 1px solid #d4d4d4;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 10;
+}
+</style>
+
+<head>
+                <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+</head>
+        <body>
+                <Header />
+                <main>
+                        <h2 style="text-align: center;">PATH Map Redesign</h2>
+                        <p style="margin: 4px; text-align: center;"> After one too many times helping lost tourists and residents alike navigate the labyrinth that is the PATH, I decided to redesign the current spaghetti-like map into one closer resembling a subway map, with inspiration from the Tokyo Metro, which numbers stations.<p>
+                                <div class="path5">
+                                <div>
+                                <h5>Current version:</h5>
+                                </div>
+                                <div>
+                                <h5>My version:</h5>
+                                </div>
+                                </div>
+                                <div class="path1">
+                                <div style="background-color:#FFFFFF;" class="img-zoom-container">
+                                        <img class="zoomable" src="/8d9e-path-map-feb-2021_page-0001.jpg">
+                                </div>
+                                <div style="background-color:#FFFFFF; width:2px;">
+                                </div>
+                                <div style="background-color:#FFFFFF;" class="img-zoom-container">
+                                        <img class="zoomable" src="/Shane Gates - Map.jpg">
+                                </div>
+                                <div style="background-color:#FFFFFF; width:2px;">
+                                </div>
+                                <div style="background-color:#FFFFFF;" class="img-zoom-container">
+                                        <img class="zoomable" src="/Shane Gates - Directory.jpg">
+                                </div>
+                        </div>
+                        <br>
+                        <div id="myresult" class="img-zoom-result"></div>
+                        <div class="path2">
+                                <div style="background-color:#FFFFFF;" class="img-zoom-container">
+                                        <img class="zoomable" src="/Shane Gates - Pr1-2.jpg">
+                                </div>
+                                <div style="background-color:#FFFFFF; width:2px;">
+                                </div>
+                                <div style="background-color:#FFFFFF;" class="img-zoom-container">
+                                        <img class="zoomable" src="/Shane Gates - R17P10G9.jpg">
+                                </div>
+                                <div style="background-color:#FFFFFF; width:2px;">
+                                </div>
+                                <div style="background-color:#FFFFFF;" class="img-zoom-container">
+                                        <img class="zoomable" src="/Shane Gates - R6P6.jpg">
+                                </div>
+                                <div style="background-color:#FFFFFF; width:2px;">
+                                </div>
+                                <div style="background-color:#FFFFFF;" class="img-zoom-container">
+                                        <img class="zoomable" src="/Shane Gates - R7P7B14.jpg">
+                                </div>
+                                <div style="background-color:#FFFFFF;" class="img-zoom-container">
+                                        <img class="zoomable" src="/Shane Gates - Pi15G14 (2).jpg">
+                                </div>
+                                <div style="background-color:#FFFFFF; width:2px;">
+                                </div>
+                                <div style="background-color:#FFFFFF;" class="img-zoom-container">
+                                        <img class="zoomable" src="/Shane Gates - Pi15G14.jpg">
+                                </div>
+                                <div style="background-color:#FFFFFF; width:2px;">
+                                </div>
+                                <div style="background-color:#FFFFFF;" class="img-zoom-container">
+                                        <img class="zoomable" src="/Shane Gates - Pr1C9.jpg">
+                                </div>
+                                <div style="background-color:#FFFFFF; width:2px;">
+                                </div>
+                                <div style="background-color:#FFFFFF;" class="img-zoom-container">
+                                        <img class="zoomable" src="/Shane Gates - Union.jpg">
+                                </div>
+                        </div>
+                        <br>
+<script>
+function initZoom(imgSelector, resultID) {
+  var result = document.getElementById(resultID);
+result.style.display = "none";
+  var images = document.querySelectorAll(imgSelector);
+
+  images.forEach(function (img) {
+    var lens = document.createElement("DIV");
+    lens.className = "img-zoom-lens";
+    img.parentElement.insertBefore(lens, img);
+
+    var cx, cy;
+
+    function setup() {
+      cx = result.offsetWidth / lens.offsetWidth;
+      cy = result.offsetHeight / lens.offsetHeight;
+      result.style.backgroundImage = "url('" + img.src + "')";
+      result.style.backgroundSize = (img.width * cx) + "px " + (img.height * cy) + "px";
+    }
+
+    function getCursorPos(e) {
+      var rect = img.getBoundingClientRect();
+      var clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      var clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function moveLens(e) {
+      e.preventDefault();
+      var pos = getCursorPos(e);
+      var x = pos.x - lens.offsetWidth / 2;
+      var y = pos.y - lens.offsetHeight / 2;
+
+      x = Math.max(0, Math.min(x, img.width - lens.offsetWidth));
+      y = Math.max(0, Math.min(y, img.height - lens.offsetHeight));
+
+      lens.style.left = x + "px";
+      lens.style.top = y + "px";
+      result.style.backgroundPosition = "-" + (x * cx) + "px -" + (y * cy) + "px";
+    }
+
+    function show() {
+          result.style.display = "block";
+      lens.style.display = "block";
+      setup();
+    }
+
+    function hide() {
+          result.style.display = "none";
+      lens.style.display = "none";
+    }
+
+    img.addEventListener("mouseenter", show);
+    img.addEventListener("mouseleave", hide);
+    img.addEventListener("mousemove", moveLens);
+
+    img.addEventListener("touchstart", function (e) { show(); moveLens(e); }, { passive: false });
+    img.addEventListener("touchmove", moveLens, { passive: false });
+    img.addEventListener("touchend", hide);
+  });
+}
+
+initZoom(".zoomable", "myresult");
+</script>
+                        <br>
+                        <div class="path4">
+                                <h5> BlogTO: </h5>
+                        </div>
+                        <div class="path3">
+                                <div style="background-color:#FFFFFF;">
+                                        <a href="/blogtopath"><img src="/Website BlogTO.jpg"></a>
+                                </div>
+                                <div style="background-color:#FFFFFF; width:2px;">
+                                </div>
+                                <div style="background-color:#FFFFFF;">
+                                        <iframe style="height:100%; width:100%" src="https://www.tiktok.com/player/v1/7665069588052217108?embed_from=webapp_share&music_info=1&description=1&autoplay=0&muted=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" title="Have you ever gotten lost in the PATH? Well someone just resigned it and it makes way more sense😅🎙️-@olga🌟 #toronto #ttc #torontolife #torontotiktok #news" allowfullscreen loading="lazy"></iframe>
+                                </div>
+                        </div>
+                        <div class="path4">
+                                <br>
+                                <h5> CBC Metro Morning: </h5>
+                        </div>
+                        <div style="display: flex; justify-content: center; align-items: center;">
+                                        <br>
+                                        <audio controls>
+                                                <source src="/PATH int.wav" type="audio/wav">
+                                                Your browser does not support audio playback.
+                                        </audio>
+                        </div>
+                </main>
+                <Footer />
+        </body>
+</html>
